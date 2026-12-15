@@ -1,0 +1,6 @@
+{
+  "name": "ac-suite",
+  "version": "1.0.0",
+  "description": "Sistema profesional de especificación incremental y validación de Acceptance Criteria por feature.",
+  "author": { "name": "Saray Balbuena" }
+}

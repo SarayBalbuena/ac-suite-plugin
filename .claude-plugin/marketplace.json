@@ -1,0 +1,11 @@
+{
+  "name": "ac-suite-marketplace",
+  "owner": { "name": "Saray Balbuena" },
+  "plugins": [
+    {
+      "name": "ac-suite",
+      "source": "./",
+      "description": "Especificación incremental y validación de Acceptance Criteria por feature."
+    }
+  ]
+}
