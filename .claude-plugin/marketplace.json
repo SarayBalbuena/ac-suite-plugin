@@ -1,11 +1,12 @@
 {
   "name": "ac-suite-marketplace",
+  "description": "Marketplace for the ac-suite plugin, which builds and validates Acceptance Criteria per feature.",
   "owner": { "name": "Saray Balbuena" },
   "plugins": [
     {
       "name": "ac-suite",
       "source": "./",
-      "description": "Especificación incremental y validación de Acceptance Criteria por feature."
+      "description": "Incremental specification and validation of Acceptance Criteria per feature."
     }
   ]
 }

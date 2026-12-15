@@ -1,20 +1,20 @@
 ---
 name: spec-builder
-description: Crea y actualiza incrementalmente los criterios de aceptación (un archivo por feature en docs/features/<feature>.md) cuando el usuario pide implementar una funcionalidad nueva, modificar una regla de negocio, añadir validaciones o cambiar el comportamiento de una feature existente.
+description: Incrementally creates and updates acceptance criteria (one file per feature in docs/features/<feature>.md) when the user asks to implement a new feature, change a business rule, add validations or change the behavior of an existing feature.
 ---
 
-Mantén actualizada la especificación viva de la feature en curso:
+Keep the living specification of the current feature up to date:
 
-1. **Identificación**: nombre de la feature en `kebab-case`; trabaja solo sobre `docs/features/<feature>.md` (crea `docs/features/` si falta).
-2. **Lectura previa**: si el archivo existe, léelo completo antes de editar para conservar criterios e IDs.
-3. **Plantilla**: sigue `references/ac-template.md` (relativo a este skill), incluido el bloque **Alcance** (ruta, mercados/variantes, dispositivos).
-4. **Fuente de verdad**: si la feature viene de un ticket (Jira, Linear, GitHub) y hay criterios allí, cópialos **al pie de la letra**, sin reformular ni suavizar. Si los deduces tú de la petición del usuario, márcalos con `derived` y cita la frase de origen.
-5. **Metadatos por AC**: `layer` (`ac` / `regression` / `manual`) y `critical` solo para lo que no puede romperse (cálculos, precios, reglas por mercado).
-6. **Criterios observables y autocontenidos**: cada *Entonces* nombra un valor, texto, parámetro de request o estado, con los números y textos incluidos. Nada de "rápido", "según el diseño" o "como en las notas técnicas" sin copiar el dato. Si falta información, escribe el AC igualmente con `needs-clarification` y di qué falta.
-7. **Trazabilidad**:
-   - IDs secuenciales e inmutables (`AC-01`, `AC-02`...). Nunca reutilices ni renumeres.
-   - Si una regla cambia, actualiza el AC (no lo dupliques), añade una nota de revisión y devuélvelo a `[ ]` si estaba `[x]`.
-   - Casos límite o errores descubiertos van a *Edge Cases y Validaciones*.
-   - Actualiza `Última actualización`.
-8. **Los AC sin marcar son normales**: no los marques `[x]` tú. Solo `spec-validator` marca, y solo con evidencia.
-9. **Respuesta**: UNA línea con archivo e IDs afectados.
+1. **Identification**: feature name in `kebab-case`; work only on `docs/features/<feature>.md` (create `docs/features/` if missing).
+2. **Read first**: if the file exists, read it fully before editing to preserve criteria and IDs.
+3. **Template**: follow `references/ac-template.md` (relative to this skill), including the **Scope** block (route, markets/variants, devices).
+4. **Source of truth**: if the feature comes from a ticket (Jira, Linear, GitHub) and criteria exist there, copy them **verbatim**, without rephrasing or softening. If you derive them yourself from the user's request, mark them `derived` and quote the originating phrase.
+5. **Metadata per AC**: `layer` (`ac` / `regression` / `manual`) and `critical` only for what must not break (calculations, prices, per-market rules).
+6. **Observable, self-contained criteria**: each *Then* names a value, text, request parameter or state, with the numbers and texts included. No "fast", "as per the design" or "as in the technical notes" without copying the data. If information is missing, still write the AC with `needs-clarification` and state what is missing.
+7. **Traceability**:
+   - Sequential, immutable IDs (`AC-01`, `AC-02`...). Never reuse or renumber.
+   - If a rule changes, update the AC (do not duplicate it), add a revision note and set it back to `[ ]` if it was `[x]`.
+   - Edge cases or errors discovered go under *Edge Cases and Validations*.
+   - Update `Last updated`.
+8. **Unchecked ACs are normal**: do not mark them `[x]` yourself. Only `spec-validator` checks them, and only with evidence.
+9. **Response**: ONE line with the file and affected IDs.

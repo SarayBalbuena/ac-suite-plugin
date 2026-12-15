@@ -1,26 +1,26 @@
-# Feature: [Nombre]
+# Feature: [Name]
 
-**Estado**: En progreso | **Última actualización**: YYYY-MM-DD
-**Alcance**: ruta/pantalla: [..] | mercados/variantes: [..] | dispositivos: [por defecto 320, 768, 1440 + móvil real]
-**Fuente**: [ticket Jira/Linear/GitHub o "petición del usuario"]
+**Status**: In progress | **Last updated**: YYYY-MM-DD
+**Scope**: route/screen: [..] | markets/variants: [..] | devices: [default 320, 768, 1440 + real mobile]
+**Source**: [Jira/Linear/GitHub ticket or "user request"]
 
-## Historia de Usuario
-- **Como** [rol]
-- **Quiero** [acción]
-- **Para** [beneficio]
+## User Story
+- **As a** [role]
+- **I want** [action]
+- **So that** [benefit]
 
-## Criterios de Aceptación
-<!-- layer: ac = comprobable en la app desplegada/preview · regression = test automático del repo · manual = lo juzga una persona -->
-- [ ] **AC-01: [Título corto]** `layer: ac` `critical`
-  - **Dado** [contexto inicial]
-  - **Cuando** [acción o evento]
-  - **Entonces** [resultado observable: valor, texto, parámetro de request o estado]
+## Acceptance Criteria
+<!-- layer: ac = checkable in the deployed app/preview · regression = automated test in the repo · manual = judged by a person -->
+- [ ] **AC-01: [Short title]** `layer: ac` `critical`
+  - **Given** [initial context]
+  - **When** [action or event]
+  - **Then** [observable result: value, text, request parameter or state]
 
-## Edge Cases y Validaciones
-- [ ] **AC-02: [Título corto]** `layer: ac`
-  - **Dado** [condición límite o error]
-  - **Cuando** [acción]
-  - **Entonces** [comportamiento esperado]
+## Edge Cases and Validations
+- [ ] **AC-02: [Short title]** `layer: ac`
+  - **Given** [boundary condition or error]
+  - **When** [action]
+  - **Then** [expected behavior]
 
-## Comprobaciones manuales
-- [ ] [Diseño vs Figma, gestos en dispositivo real, etc.]
+## Manual checks
+- [ ] [Design vs Figma, gestures on a real device, etc.]

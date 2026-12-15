@@ -1,33 +1,33 @@
-# Reglas de validación (por defecto)
+# Validation rules (default)
 
-Si el repo tiene su propio `.claude/validation/VALIDATION.md` (u otro documento de reglas), **léelo primero y prevalece** sobre este.
+If the repo has its own `.claude/validation/VALIDATION.md` (or another rules document), **read it first and it takes precedence** over this one.
 
-## Qué es un fallo
-Un criterio **falla** cuando la app, en una variante/mercado y ancho que cubre la feature, hace visiblemente algo distinto a lo que dice el criterio **y puedes demostrarlo**: captura + valor observado (`muestra "3.5"`, `la request llevó city=0`).
-Fallos típicos: número o formato incorrecto, request con parámetros erróneos, diferencia por mercado/variante, layout roto en un ancho, estado perdido tras resize o re-render, y (en un bug) un arreglo que no arregla: el check debe fallar sin el fix.
+## What counts as a failure
+A criterion **fails** when the app, in a variant/market and width covered by the feature, visibly does something different from what the criterion says **and you can prove it**: screenshot + observed value (`shows "3.5"`, `the request carried city=0`).
+Typical failures: wrong number or format, request with wrong parameters, difference per market/variant, broken layout at some width, state lost after resize or re-render, and (in a bug) a fix that does not fix: the check must fail without the fix.
 
-## Veredictos
-| Veredicto | Cuándo |
+## Verdicts
+| Verdict | When |
 |---|---|
-| ✅ pasa | Ejercitaste el criterio tal cual en cada dispositivo × variante del alcance y la evidencia lo confirma. |
-| ❌ falla | Un fallo según lo anterior, **re-verificado de forma independiente** (nuevo intento, o agente/sesión distinta). |
-| 👀 requiere persona | Diseño/gusto, gestos táctiles reales, algo fuera de la app (backend, CMS), criterio `needs-clarification`, o no pudiste reunir evidencia. |
-| ⚠️ no comprobado | El entorno rompió la ejecución (API caída, rate limit, página en blanco, CORS por el arranque del navegador). Nunca se convierte en ❌. |
+| ✅ passes | You exercised the criterion as written on every device × variant in scope and the evidence confirms it. |
+| ❌ fails | A failure as defined above, **independently re-verified** (new attempt, or a different agent/session). |
+| 👀 needs a person | Design/taste, real touch gestures, something outside the app (backend, CMS), a `needs-clarification` criterion, or you could not gather evidence. |
+| ⚠️ not checked | The environment broke the run (API down, rate limit, blank page, CORS from the browser launch). Never becomes ❌. |
 
-**Sin evidencia no hay veredicto**: un ✅ o ❌ sin captura y valor observado pasa a 👀.
+**No evidence, no verdict**: a ✅ or ❌ without a screenshot and observed value becomes 👀.
 
-## Preparado o no (readiness)
-Un criterio está preparado si una persona podría comprobarlo sin preguntar a nadie: resultado observable y con todos los números/textos/tablas que referencia. Si no, es 👀 `needs-clarification`: indica qué frase corregir. **Nunca inventes el dato que falta.**
+## Ready or not (readiness)
+A criterion is ready if a person could check it without asking anyone: an observable result with all the numbers/texts/tables it references. If not, it is 👀 `needs-clarification`: state which phrase to fix. **Never invent the missing data.**
 
-## Independencia: el autor no se califica a sí mismo
-- **Sesión nueva.** Si esta sesión escribió o editó el código de la feature, no valides aquí: dilo al principio del informe ("validado por la sesión implementadora, no independiente") y no des ✅ en criterios `critical` (pasan a 👀).
-- **Los criterios vienen de la spec/ticket, no del diff.** El diff solo dice *dónde* mirar (ruta, flag), nunca *qué debe pasar*.
-- **Un check debe poder fallar.** Ejecútalo contra una versión sin el cambio (producción previa o un worktree en el merge-base): debe fallar allí y pasar en el objetivo. Si pasa en ambos, no detecta el cambio → 👀. Si no puedes, indica `beforeFix: not-run`.
-- **Todo candidato a ❌ se re-verifica** antes de reportarlo.
+## Independence: the author does not grade their own work
+- **New session.** If this session wrote or edited the feature's code, do not validate here: say so at the start of the report ("validated by the implementing session, not independent") and do not give ✅ on `critical` criteria (they become 👀).
+- **Criteria come from the spec/ticket, not from the diff.** The diff only says *where* to look (route, flag), never *what should happen*.
+- **A check must be able to fail.** Run it against a version without the change (previous production or a worktree at the merge-base): it must fail there and pass on the target. If it passes on both, it does not detect the change → 👀. If you cannot, state `beforeFix: not-run`.
+- **Every ❌ candidate is re-verified** before being reported.
 
-## No hacer
-- No reportes copy/estilo/opiniones de diseño como ❌; lístalo aparte como "Encontrado fuera de los criterios", breve y con evidencia.
-- No cambies código, configuración ni los criterios para que algo pase.
-- No repitas hallazgos ya reportados.
-- No muevas tickets, cambies etiquetas ni asignes personas. Publicar comentarios solo si el usuario lo aprueba.
-- No te quedes en "funciona en mi ancho": un criterio vale si vale en **todos** los dispositivos × variantes del alcance.
+## Do not
+- Do not report copy/style/design opinions as ❌; list them separately as "Found outside the criteria", brief and with evidence.
+- Do not change code, configuration or the criteria to make something pass.
+- Do not repeat findings already reported.
+- Do not move tickets, change labels or assign people. Post comments only if the user approves.
+- Do not stop at "works at my width": a criterion holds only if it holds on **all** devices × variants in scope.
