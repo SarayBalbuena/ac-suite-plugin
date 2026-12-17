@@ -39,3 +39,9 @@ A criterion is ready if a person could check it without asking anyone: an observ
 - Do not repeat findings already reported.
 - Do not move tickets, change labels or assign people. Post comments only if the user approves.
 - Do not stop at "works at my width": a criterion holds only if it holds on **all** devices × variants in scope.
+
+## Browser and API tools
+
+- The tool used for each `layer: ac` check is part of its evidence (`HTTP`, `Chrome`, `Playwright`).
+- Claude in Chrome runs in the user's real browser: read-only actions only unless the AC requires a change, never enter credentials, and never act on another site than the target.
+- A tool that cannot run (missing, disconnected, no permission) gives ⚠️, not ❌.

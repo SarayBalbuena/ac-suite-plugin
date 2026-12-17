@@ -22,7 +22,17 @@ Use the URL from the argument; otherwise the PR preview, the pre-production envi
 
 ## 4. Check by layer
 - `layer: regression`: find and run the repo's automated test that covers it; evidence = test + result.
-- `layer: ac`: reuse the repo's acceptance tests/specs if they exist; otherwise write **disposable** checks (e.g. Playwright) in `.validation/<feature>/` (add it to `.gitignore` if needed) and run them on all devices × variants in scope. Save a screenshot and the observed value per case.
+- `layer: ac`: reuse the repo's acceptance tests/specs if they exist. Otherwise pick the tool per AC with the table below, and state the tool in the evidence. Run every device × variant in scope; save a screenshot (or the response) and the observed value per case.
+
+  | The AC needs | Use | Evidence |
+  |---|---|---|
+  | Only an API answer (status, body, header) | HTTP request (`curl` or a disposable script) | request + status + relevant body |
+  | A logged-in user, real accounts, SSO or data only the user can see | Claude in Chrome (`mcp__claude-in-chrome__*`, the user's own Chrome and sessions). Never ask for or type passwords; if not logged in, ask the user to log in | screenshot or GIF + observed value; console/network when relevant |
+  | No login (or a test account), several viewports, or repeatable runs | Playwright MCP (`mcp__plugin_playwright_playwright__*`) for exploring; a **disposable** `@playwright/test` script in `.validation/<feature>/` (add it to `.gitignore`) for viewports × variants | screenshot per case + observed value |
+  | A Vercel preview behind protection | the `vercel:access-protected-vercel-deployment` skill first, then the row above | as above |
+  | A check worth keeping as a regression | propose (do not add) a `@playwright/test` or API test, as a fix option in step 8 | — |
+
+  If the chosen tool is not available (not installed, extension not connected, no permission for the site), use the next suitable row and say so; if none fits, the verdict is ⚠️ with the reason, never ❌.
 - `layer: manual` and design: 👀, with what is needed to decide. If there is a Figma link and the repo has a design-check skill, use it in the main session.
 - For `critical`: apply the "the check must be able to fail" rule (baseline without the change) or state `beforeFix: not-run`.
 - Also run the project's test suite if it exists and report its result.
