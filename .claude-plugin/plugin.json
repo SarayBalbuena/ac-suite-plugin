@@ -1,6 +1,6 @@
 {
   "name": "ac-suite",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "MIT",
   "description": "Professional system for incremental specification and validation of Acceptance Criteria per feature.",
   "author": {
