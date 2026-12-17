@@ -25,6 +25,14 @@ A criterion is ready if a person could check it without asking anyone: an observ
 - **A check must be able to fail.** Run it against a version without the change (previous production or a worktree at the merge-base): it must fail there and pass on the target. If it passes on both, it does not detect the change → 👀. If you cannot, state `beforeFix: not-run`.
 - **Every ❌ candidate is re-verified** before being reported.
 
+## Fix rounds
+- **Options are concrete.** Each one says what changes and where (`file:line`, setting, command), and the recommended one says why in one line. No "improve X" without saying how.
+- **The user decides.** The validator proposes; it never applies a fix the user did not choose.
+- **A criterion changes only by the user's decision**, through `spec-builder`, with a revision note, and only when the criterion itself is wrong or ambiguous. Changing it so a failure passes is not allowed.
+- **Fixing ends independence.** The session that applies fixes does not grade them: no ✅ from it on what it changed. The next verdict comes from a fresh session.
+- **A fresh session shares no context.** A new session or a new agent counts; a fork of the current conversation does not.
+- **Findings are traced.** `F-XX` IDs are immutable, and `docs/features/<feature>.fixes.md` keeps every round, decision and status. A finding is closed only by a ✅ from a fresh session or by the user accepting it.
+
 ## Do not
 - Do not report copy/style/design opinions as ❌; list them separately as "Found outside the criteria", brief and with evidence.
 - Do not change code, configuration or the criteria to make something pass.

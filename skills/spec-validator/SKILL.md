@@ -1,6 +1,6 @@
 ---
 name: spec-validator
-description: Validates a feature against its acceptance criteria in docs/features/ with evidence (screenshots and observed values) and a verdict per criterion (✅ ❌ 👀 ⚠️).
+description: Validates a feature against its acceptance criteria in docs/features/ with evidence (screenshots and observed values) and a verdict per criterion (✅ ❌ 👀 ⚠️). When something needs fixing, asks the user with options and a recommendation, applies the chosen fixes and re-validates in a fresh session, round by round.
 argument-hint: "[feature-name or empty for all] [optional target-url]"
 disable-model-invocation: true
 ---
@@ -36,3 +36,36 @@ Every ❌ candidate is re-checked independently before being reported. If the en
 
 ## 7. Report
 Table: AC, verdict, evidence (screenshot/value), devices×variants, `beforeFix`. Then: % ✅ of the feature, pending items with the concrete action, and "Found outside the criteria". **Ask before publishing anything outside the repo** (Jira, PR, Slack).
+
+## 8. Decide the fixes with the user
+
+Run this step when the report has something to act on: a ❌, a 👀 the user can resolve (`needs-clarification`, missing evidence), a ⚠️ caused by the environment, or a finding outside the criteria. If there is nothing, say so and stop.
+
+1. **List the findings** as `F-01`, `F-02`… (numbering continues across rounds, never reused). For each: linked AC (or "outside the criteria"), verdict, evidence, expected vs observed, and where the cause most likely is (`file:line`, config, environment). Order: `critical` ❌ first, then other ❌, then 👀 and ⚠️, then findings outside the criteria.
+2. **Prepare 2–4 options per finding**, concrete enough to act on (which file, what change, which command). The usual kinds:
+   - fix the code or config;
+   - fix the criterion: only when the criterion is wrong or ambiguous, never to make a failure pass. It goes through `spec-builder` with a revision note;
+   - gather what is missing (data, access, a person's judgement) and re-check;
+   - accept it for now and record it as known, with the reason.
+   Put the **recommended option first**, labelled "(Recommended)", and say in one line why.
+3. **Ask the user**, in the user's language. With the `AskUserQuestion` tool: one question per finding, at most 4 per call, most severe first; ask the rest in the next call. Each question stands on its own: it names the AC, what was expected and what was observed. Without that tool, ask in text with numbered options, one finding per line.
+4. **Record the decisions** in `docs/features/<feature>.fixes.md` (create it if missing): one section per round with date, and per finding its ID, AC, decision and status (`to fix`, `accepted`, `waiting`). Never edit earlier rounds; add a new one.
+
+## 9. Apply the decisions
+
+From here this session is the **implementing** session for what it changes: it can no longer validate those changes (see the independence rules).
+
+- Apply the chosen fixes. Criterion changes go through `spec-builder`; they set the AC back to `[ ]`.
+- Run the repo's tests that cover what changed and report their real result.
+- Set each finding's status in `.fixes.md` to `fixed (pending re-validation)`. Do not mark any AC `[x]` here.
+- If the user prefers to fix later, stop here and say which findings are open.
+
+## 10. Re-validate in a fresh session
+
+The re-validation must come from a session that did not write the fixes and does not share this conversation's context.
+
+- **With the `Agent` tool**: launch a **new** general-purpose agent, never a fork (a fork inherits this context and is not independent). Give it only: the feature name, the target, the list of ACs to re-check, and the paths of this `SKILL.md` and of the rules (`.claude/validation/VALIDATION.md` or `references/validation-rules.md`). It must read them and follow steps 1–7 (it cannot invoke this skill, which is user-only). It must not write outside the repo and must not apply fixes. It reports back; record its verdicts.
+- **Without it**: tell the user to open a new session and run `/ac-suite:spec-validator <feature> [url]`.
+- Re-check the ACs affected by this round's fixes **plus every `critical` AC**, to catch regressions. A finding stays open until the fresh session gives it ✅ with evidence.
+
+Then start the next round at step 8 with **only** the findings still open or newly found. Stop when no ❌ remains, when the user says stop, or after 3 rounds: ask before a 4th.
