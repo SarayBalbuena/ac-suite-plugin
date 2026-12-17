@@ -19,7 +19,7 @@
 - [ ] **AC-02: Options with a recommendation, as questions** `layer: ac` `critical`
   - **Given** the findings of AC-01 and the `AskUserQuestion` tool available
   - **When** the validator asks the user
-  - **Then** there is one question per finding, at most 4 per call, in the user's language, each naming the AC, expected and observed; each has 2–4 concrete options and the first one is labelled "(Recommended)" with a one-line reason. `derived`: "me de opciones y recomendaciones en preguntas para seguir"
+  - **Then** there is one question per finding, at most 4 per call, in the user's language, each naming the AC, expected and observed; each has 2–4 concrete options and the first one is labelled "(Recommended)" with a one-line reason. `derived`: "give me options and recommendations as questions to go on"
 
 - [ ] **AC-03: Fallback without the question tool** `layer: ac`
   - **Given** a session without `AskUserQuestion`
