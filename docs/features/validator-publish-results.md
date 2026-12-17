@@ -29,7 +29,8 @@
 - [ ] **AC-04: Images, if any were made** `layer: ac`
   - **Given** screenshots or GIFs were saved during the run
   - **When** the question is asked
-  - **Then** a second question offers "Upload and embed the N images (Recommended)", "List the file names only" and "Leave them out", and says the images will be public when the repo is public; uploaded images go to the branch `ac-evidence/<feature>`, never to the PR branch, and are embedded next to their AC. `derived`: "también si se han hecho imágenes"
+  - **Then** a second question asks "Can the N screenshots be uploaded?" with "Upload and embed them (Recommended)", "List the file names only" and "Leave them out", in public and private repos alike; it says who will see them and quotes any rule of the repo that restricts screenshots; uploaded images go to the branch `ac-evidence/<feature>`, never to the PR branch, and are embedded next to their AC. `derived`: "también si se han hecho imágenes"
+  _Revision 2026-12-17: always ask whether the screenshots can be uploaded, not only warn when the repo is public ("que pregunte si se pueden subir capturas y que no solo si es público")._
 
 ## Edge Cases and Validations
 - [ ] **AC-05: No open PR** `layer: ac`

@@ -38,7 +38,7 @@ A criterion is ready if a person could check it without asking anyone: an observ
 - Do not change code, configuration or the criteria to make something pass.
 - Do not repeat findings already reported.
 - Do not move tickets, change labels or assign people. Post comments only if the user approves (step 11 asks once, at the end).
-- Do not push evidence images to the branch under validation; they go to `ac-evidence/<feature>`, and only if the user chose to upload them.
+- Do not push evidence images to the branch under validation; they go to `ac-evidence/<feature>`, and only if the user said yes when asked whether they can be uploaded (step 11 asks whenever images were saved, public repo or not).
 - Do not stop at "works at my width": a criterion holds only if it holds on **all** devices × variants in scope.
 
 ## Browser and API tools
